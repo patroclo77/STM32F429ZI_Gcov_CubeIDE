@@ -22,6 +22,7 @@
 #include <stdlib.h>
 
 #define TEST_SEMIHOSTING
+#define TEST_GCOV
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -61,6 +62,13 @@ static void MX_GPIO_Init(void);
 
 /* USER CODE END 0 */
 extern void initialise_monitor_handles(void);
+
+#ifdef TEST_GCOV
+
+extern void __gcov_dump(void);
+
+#endif
+
 /**
   * @brief  The application entry point.
   * @retval int
@@ -81,7 +89,7 @@ int main(void)
 	}
 
 	printf("Writing in file\n");
-	fprintf(fp, "NEW integrating gcov. You will make it!\n");
+	fprintf(fp, "NEW integrating semihosting. You will make it!\n");
 	fclose(fp);
 	printf("Message written in file\n");
 #endif
@@ -108,6 +116,7 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
 
+  __gcov_dump();
   /* USER CODE END 2 */
 
   /* Infinite loop */

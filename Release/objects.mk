@@ -5,5 +5,5 @@
 
 USER_OBJS :=
 
-LIBS := -lrdimon -lc
+LIBS :=
 
